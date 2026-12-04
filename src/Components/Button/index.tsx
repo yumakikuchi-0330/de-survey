@@ -1,35 +1,42 @@
-import './button.css';
+import MuiButton from '@mui/material/Button'
 
-export interface ButtonProps {
-  /** Is this the principal call to action on the page? */
-  primary?: boolean;
-  /** What background color to use */
-  backgroundColor?: string;
-  /** How large should the button be? */
-  size?: 'small' | 'medium' | 'large';
-  /** Button contents */
+type ButtonProps = {
   label: string;
-  /** Optional click handler */
+  variant?: 'primary' | 'secondary' | 'neutral';
+  type?: 'button' | 'submit';
+  disabled?: boolean;
+  isLoading?: boolean;
   onClick?: () => void;
-}
+};
 
-/** Primary UI component for user interaction */
+const styleMap = {
+  primary: { muiVariant: 'contained', color: 'primary' },
+  secondary: { muiVariant: 'outlined', color: 'primary' },
+  neutral: { muiVariant: 'contained', color: 'neutral' },
+} as const
+
 export const Button = ({
-  primary = false,
-  size = 'medium',
-  backgroundColor,
   label,
-  ...props
+  onClick,
+  variant = 'primary',
+  type = 'button',
+  disabled = false,
+  isLoading = false,
 }: ButtonProps) => {
-  const mode = primary ? 'storybook-button--primary' : 'storybook-button--secondary';
+  const style = styleMap[variant]
   return (
-    <button
-      type="button"
-      className={['storybook-button', `storybook-button--${size}`, mode].join(' ')}
-      style={{ backgroundColor }}
-      {...props}
+    <MuiButton
+    variant={style.muiVariant}
+    color={style.color}
+    type= {type}
+    onClick={onClick}
+    disabled={disabled || isLoading}
+    loading={isLoading}
+    fullWidth
     >
-      {label}
-    </button>
+      { label }
+      </MuiButton>
   );
 };
+
+export default Button;
