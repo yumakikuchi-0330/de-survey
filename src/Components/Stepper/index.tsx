@@ -1,4 +1,6 @@
 import { Box, ButtonBase, Stack, Typography } from '@mui/material'
+import { STEP_DONE_COLOR, STEP_TODO_COLOR } from '../../constants/colors'
+import { toTwoDigits } from '../../utils/format'
 
 type StepperProps = {
   currentStep: number;
@@ -6,16 +8,13 @@ type StepperProps = {
   onStepClick?: (step: number) => void
 };
 
-const toTwoDigits = (num: number) => String(num).padStart(2, '0')
-const DONE_COLOR = 'primary.main'
-const TODO_COLOR = '#E2E4DE'
 export function Stepper({ currentStep, totalSteps, onStepClick }: StepperProps) {
   const steps = Array.from({ length: totalSteps }, (_, index) => index + 1)
     const getBarColor = (step: number) => {
     if (step <= currentStep) {
-      return DONE_COLOR
+      return STEP_DONE_COLOR
     }
-    return TODO_COLOR
+    return STEP_TODO_COLOR
   }
   return (
     <Box>
