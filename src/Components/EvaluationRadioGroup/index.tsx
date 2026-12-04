@@ -21,7 +21,6 @@ const getOptionStyle = (isSelected: boolean) => {
   return { bgcolor: 'transparent', borderColor: 'transparent' }
 }
 
-// まだ何も選ばれていないときは ''（空）を渡す
 const getSelectedValue = (value: number | undefined | null) => {
   if (value === undefined || value === null) {
     return ''
