@@ -1,13 +1,13 @@
 import MuiButton from '@mui/material/Button'
 
 type ButtonProps = {
-  label: string;
-  variant?: 'primary' | 'secondary' | 'neutral';
-  type?: 'button' | 'submit';
-  disabled?: boolean;
-  isLoading?: boolean;
-  onClick?: () => void;
-};
+  label: string
+  variant?: 'primary' | 'secondary' | 'neutral'
+  type?: 'button' | 'submit'
+  disabled?: boolean
+  isLoading?: boolean
+  onClick?: () => void
+}
 
 const styleMap = {
   primary: { muiVariant: 'contained', color: 'primary' },
@@ -26,17 +26,17 @@ export const Button = ({
   const style = styleMap[variant]
   return (
     <MuiButton
-    variant={style.muiVariant}
-    color={style.color}
-    type= {type}
-    onClick={onClick}
-    disabled={disabled || isLoading}
-    loading={isLoading}
-    fullWidth
+      variant={style.muiVariant}
+      color={style.color}
+      type={type}
+      onClick={onClick}
+      disabled={disabled || isLoading}
+      loading={isLoading}
+      fullWidth
     >
-      { label }
-      </MuiButton>
-  );
-};
+      {label}
+    </MuiButton>
+  )
+}
 
-export default Button;
+export default Button

@@ -3,14 +3,14 @@ import { STEP_DONE_COLOR, STEP_TODO_COLOR } from '../../constants/colors'
 import { toTwoDigits } from '../../utils/format'
 
 type StepperProps = {
-  currentStep: number;
-  totalSteps: number;
+  currentStep: number
+  totalSteps: number
   onStepClick?: (step: number) => void
-};
+}
 
 export function Stepper({ currentStep, totalSteps, onStepClick }: StepperProps) {
   const steps = Array.from({ length: totalSteps }, (_, index) => index + 1)
-    const getBarColor = (step: number) => {
+  const getBarColor = (step: number) => {
     if (step <= currentStep) {
       return STEP_DONE_COLOR
     }
@@ -18,9 +18,9 @@ export function Stepper({ currentStep, totalSteps, onStepClick }: StepperProps) 
   }
   return (
     <Box>
-      <Stack direction="row" sx={{ justifyContent: 'space-between', mb:1 }}>
+      <Stack direction="row" sx={{ justifyContent: 'space-between', mb: 1 }}>
         <Typography color="primary" sx={{ fontSize: 14, fontWeight: 500, letterSpacing: '1px' }}>
-            STEP {toTwoDigits(currentStep)} / {toTwoDigits(totalSteps)}
+          STEP {toTwoDigits(currentStep)} / {toTwoDigits(totalSteps)}
         </Typography>
       </Stack>
       <Stack direction="row" spacing={1}>
@@ -41,7 +41,7 @@ export function Stepper({ currentStep, totalSteps, onStepClick }: StepperProps) 
         ))}
       </Stack>
     </Box>
-  );
-};
+  )
+}
 
-export default Stepper;
+export default Stepper
